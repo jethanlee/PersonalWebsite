@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ethan Lee | Computer Science Student</title>
+    <meta name="description" content="Personal website of John Ethan Lee, a second-year Computer Science student at Asia Pacific College.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.global.prod.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+<div id="app" v-cloak>
+    <div class="progress-bar-top" :style="{ width: progress + '%' }" aria-hidden="true"></div>
+
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand logo" href="#home">Ethan</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#menu" aria-controls="menu"
+                        aria-expanded="false" aria-label="Toggle menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="menu">
+                    <ul class="navbar-nav gap-lg-1">
+                        <li class="nav-item" v-for="item in nav" :key="item.id">
+                            <a class="nav-link" :class="{ active: current === item.id }"
+                               :href="'#' + item.id"
+                               :aria-current="current === item.id ? 'location' : null"
+                               @click="closeMenu">{{ item.label }}</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <span class="blob blob-1" aria-hidden="true"></span>
+            <span class="blob blob-2" aria-hidden="true"></span>
+
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7">
+                        <h1>Hi, I'm Ethan. I'm learning to build software and keep it secure.</h1>
+                        <p class="typed" aria-hidden="true">I'm a <span>{{ typed }}</span><span class="caret"></span></p>
+                        <p class="lead-text">
+                            I'm a second-year Computer Science student at Asia Pacific College.
+                            I like coding, gaming and good food, and I'm learning to build
+                            useful projects along the way.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#about" class="btn btn-brand">Get to know me</a>
+                            <a href="#contact" class="btn btn-outline-brand">Say hi</a>
+                        </div>
+                        <dl class="facts">
+                            <div v-for="fact in facts" :key="fact.label">
+                                <dt>{{ fact.label }}</dt>
+                                <dd>{{ fact.value }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <span class="glow" aria-hidden="true"></span>
+                        <div class="portrait">
+                            <img src="img/ethan.jpeg" alt="Photo of Ethan">
+                        </div>
+                        <span class="chip-float chip-1" aria-hidden="true">💻 Coder</span>
+                        <span class="chip-float chip-2" aria-hidden="true">🎮 Gamer</span>
+                        <span class="chip-float chip-3" aria-hidden="true">🎵 Music lover</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="block">
+            <div class="container">
+                <h2>A bit about me</h2>
+                <div class="row g-5 mt-0">
+                    <div class="col-md-6">
+                        <h3>Where I am now</h3>
+                        <p>
+                            I'm studying BS Computer Science at Asia Pacific College,
+                            specializing in Cybersecurity and Forensics. I enjoy writing code
+                            and sharpening my skills through simple projects.
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h3>Where I'm headed</h3>
+                        <p>
+                            Graduate, become rich, and travel the world to see new places
+                            and cultures.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="block tint">
+            <div class="container">
+                <h2>My education</h2>
+                <div class="row g-4">
+                    <div class="col-md-6" v-for="school in schools" :key="school.name">
+                        <article class="school">
+                            <img class="school-logo" :src="school.logo" :alt="school.name + ' logo'">
+                            <div>
+                                <p class="school-level">{{ school.level }}</p>
+                                <h3>{{ school.name }}</h3>
+                                <p>{{ school.program }}</p>
+                                <p>{{ school.detail }}</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="block">
+            <div class="container">
+                <h2>What I work with</h2>
+                <ul class="skills">
+                    <li v-for="skill in skills" :key="skill.name">
+                        <i :class="skill.icon" aria-hidden="true"></i>
+                        <span>{{ skill.name }}</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="hobbies" class="block tint">
+            <div class="container">
+                <h2>What I do for fun</h2>
+                <ul class="hobbies">
+                    <li v-for="hobby in hobbies" :key="hobby.title">
+                        <span class="icon" aria-hidden="true">{{ hobby.icon }}</span>
+                        <div>
+                            <h3>{{ hobby.title }}</h3>
+                            <p>{{ hobby.text }}</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="music">
+                    <h3>My favorite music</h3>
+                    <div class="row g-4">
+                        <div class="col-md-6" v-for="song in songs" :key="song.id">
+                            <p>{{ song.title }} by {{ song.artist }}</p>
+                            <iframe :title="song.title + ' by ' + song.artist + ' on Spotify'"
+                                    :src="'https://open.spotify.com/embed/track/' + song.id"
+                                    width="100%" height="152" frameborder="0" loading="lazy"
+                                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="block">
+            <div class="container">
+                <h2>My memories</h2>
+                <p class="lead-text">A few moments I want to keep. Tap a photo to see it bigger.</p>
+                <div class="row g-3">
+                    <div class="col-6 col-md-4" v-for="(photo, i) in photos" :key="photo.src">
+                        <button type="button" class="photo" @click="openPhoto(i)"
+                                :aria-label="'Open photo ' + (i + 1)">
+                            <img :src="photo.src" :alt="photo.caption || 'Memory photo ' + (i + 1)" loading="lazy">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="block tint">
+            <div class="container">
+                <h2>Let's connect</h2>
+                <p class="lead-text">Find me on any of these. Messages on Discord or Instagram are the quickest way to reach me.</p>
+                <div class="row g-3 mt-2">
+                    <div class="col-6 col-lg-4" v-for="s in socials" :key="s.name">
+                        <a :href="s.url" class="social" target="_blank" rel="noopener noreferrer">
+                            <i :class="'bi bi-' + s.icon" aria-hidden="true"></i>
+                            <span>{{ s.name }}</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="photoModal" tabindex="-1" aria-label="Photo viewer" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <img class="viewer-img" :src="photos[selected].src"
+                         :alt="photos[selected].caption || 'Memory photo ' + (selected + 1)">
+                    <p v-if="photos[selected].caption" class="mt-3 mb-0">{{ photos[selected].caption }}</p>
+                    <div class="d-flex justify-content-between gap-2 mt-3">
+                        <button type="button" class="btn btn-outline-brand" @click="showPhoto(-1)">Previous</button>
+                        <button type="button" class="btn btn-outline-brand" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-brand" @click="showPhoto(1)">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">John Ethan Lee &copy; {{ year }}</div>
+    </footer>
+</div>
+</body>
+</html>
